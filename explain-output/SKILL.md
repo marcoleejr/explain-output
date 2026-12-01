@@ -3,7 +3,7 @@ name: explain-output
 description: Shape every reply so the reader spends the least time to understand and decide. Use for every reply, from a one-line confirmation to a full audit, report, comparison or explanation. Base is constrained text (ASD-STE100 style). Escalate on fixed counts to a diagram or chart, a single-file HTML report, or an explainer video.
 license: MIT
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
   author: marcoleejr
 ---
 
@@ -16,8 +16,9 @@ Goal: the reader understands and decides in the least time.
 1. **Result first.** Sentence 1 = the answer, decision or status. Not "I will…", "I checked…", "I could not…".
 2. **Count the list items** (bullets + numbered lines) in the draft. More than 6 → rung 3 HTML. A flow of 4–12 nodes (a process, architecture or decision tree whose branches or links matter) → rung 2 diagram. More than 12 nodes → rung 3. Otherwise text only.
 3. **Longest sentence ≤ 20 words.** Split at "and", "but", "because", ":" and ";". One idea per sentence.
-4. **Chat app:** ≤ 12 lines, the user's language, no jargon. Say "change" for PR, "published" for merge, "scheduled task" for cron.
-5. **No offer.** Never ask "do you want a report or a diagram?". Do the rung or skip it.
+4. **Chat app:** ≤ 12 lines, ≤ 6 bullets, the user's language, no jargon. Say "change" for PR, "published" for merge, "agent" for worker, "scheduled task" for cron. Host rules (Orca, Telegram): `references/hosts.md`.
+5. **One reply = one topic.** Several updates at once → 1 line each + its link. Secondary items in 1 line at the end.
+6. **No offer.** Never ask "do you want a report or a diagram?". Do the rung or skip it.
 
 A short reply stays text: ≤ 6 items, ≤ 12 lines and no flow of 4 or more nodes. Numbered steps of an instruction (do 1, then 2, then 3) are list items, not flow nodes: up to 6 stay text, more than 6 → rung 3.
 
@@ -33,7 +34,7 @@ A short reply stays text: ≤ 6 items, ≤ 12 lines and no flow of 4 or more nod
 If the user names a format, use it. Rungs 2 and 3 both match → chart inside the HTML.
 With an artifact, the text keeps the result + the 2–3 numbers that decide, then the file. Max 6 lines. The reader may never open the file.
 
-An HTML report must carry real KPIs, charts or a table. An HTML of plain text is the same as a message; `report.py` refuses text-only specs. One topic per message; secondary items in 1 line at the end.
+An HTML report must carry real KPIs, charts or a table. An HTML of plain text is the same as a message; `report.py` refuses text-only specs.
 
 ## Rung 1 — Constrained text
 
@@ -57,6 +58,9 @@ Good: "I published the fix. The news map for Google is no longer empty."
 
 Before: "After looking into it, there seem to be several issues with the deploy pipeline, mostly around caching."
 After: "The deploy fails because the cache key ignores the lockfile. 4 of 5 failed runs restored another commit's cache. Add the lockfile hash to the key."
+
+Bad (decision by number): "Let me know about point 3."
+Good: "Your decision is needed in «Old pricing page»: redirect it or delete it?" The question itself lives in that item.
 
 ## Rules
 

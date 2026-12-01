@@ -211,6 +211,10 @@ El skill trae tres ayudantes opcionales en `explain-output/scripts/`:
 
 Sin ellos el skill funciona igual: escribe el HTML o el Mermaid a mano.
 
+## Reglas por chat (v3.1)
+
+`explain-output/references/hosts.md` agrega reglas por chat. **Orca:** ≤ 12 líneas y ≤ 6 viñetas, decisiones como preguntas en el Item (nombradas por su título, nunca por número), detalle en el Item, > 6 puntos o tablas como página HTML inline, glosario de palabras simples. **Telegram (Hermes):** archivos con `MEDIA:`, tope de 8/12 líneas.
+
 ## Pruebas
 
 10 escenarios con datos, 2 corridas cada uno, contexto limpio en Pi: formato correcto 20 de 20 con el skill (v2.3), 12 de 20 sin él. Las respuestas fueron 50% más cortas y todas abrieron con el resultado.
