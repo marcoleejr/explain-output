@@ -205,6 +205,10 @@ The skill ships three optional helpers in `explain-output/scripts/`:
 
 Without them the skill still works: it writes the HTML or Mermaid by hand.
 
+## Host rules (v3.1)
+
+`explain-output/references/hosts.md` adds rules per chat host. **Orca:** ≤ 12 lines and ≤ 6 bullets, decisions as questions in the Item (named by title, never by number), detail in the Item, > 6 points or tables as an inline HTML page, plain-word glossary. **Telegram (Hermes):** `MEDIA:` files, 8/12-line cap.
+
 ## Tested
 
 10 data scenarios, 2 runs each, clean Pi context: right format 20 of 20 with the skill (v2.3), 12 of 20 without. Replies were 50% shorter and all opened with the result.
